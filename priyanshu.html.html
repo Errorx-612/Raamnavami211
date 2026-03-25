@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚩 जय श्री राम 🚩</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(-45deg, #0f0f23, #1a0033, #2d1b69, #000428);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #ffd700;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Jai Shree Ram Falling Text */
+        .jai-shree-ram {
+            position: fixed;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .jai-text {
+            position: absolute;
+            font-size: clamp(24px, 4vw, 48px);
+            font-weight: 700;
+            color: transparent;
+            text-shadow: 0 0 20px #ff6b35, 0 0 40px #ffd700, 0 0 60px #ff1493;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background: linear-gradient(45deg, #ffd700, #ff6b35, #ff1493, #00ff88);
+            background-size: 400% 400%;
+            animation: rainbowGlow 2s ease infinite, fall 8s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes rainbowGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 25;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .main-image {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 50px #ffd700,
+                0 0 100px #ff6b35,
+                inset 0 0 50px rgba(255,215,0,0.4);
+            animation: float 4s ease-in-out infinite, glowPulse 2s ease-in-out infinite alternate;
+            object-fit: cover;
+            border: 5px solid transparent;
+            background: linear-gradient(45deg, #ffd700, #ff6b35, #ff1493) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(2deg); }
+            66% { transform: translateY(-10px) rotate(-1deg); }
+        }
+
+        @keyframes glowPulse {
+            0% { 
+                box-shadow: 
+                    0 0 50px #ffd700,
+                    0 0 100px #ff6b35,
+                    inset 0 0 50px rgba(255,215,0,0.4);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 100px #ff1493,
+                    0 0 200px #00ff88,
+                    inset 0 0 100px rgba(255,107,53,0.6);
+            }
+        }
+
+        .headline {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffd700, #ff6b35, #ff1493, #00ff88, #4169e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 400% 400%;
+            animation: rainbowText 3s ease infinite, textGlow 2s ease-in-out infinite alternate;
+            line-height: 1.1;
+            text-shadow: 0 0 40px rgba(255,215,0,0.8);
+            letter-spacing: 2px;
+        }
+
+        @keyframes rainbowText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes textGlow {
+            0% { filter: drop-shadow(0 0 20px #ffd700) brightness(1); }
+            100% { filter: drop-shadow(0 0 50px #ff1493) brightness(1.2); }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .name-input {
+            padding: 20px 30px;
+            font-size: 20px;
+            font-weight: 600;
+            border: 3px solid transparent;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            color: #ffd700;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 
+                0 15px 35px rgba(0,0,0,0.5),
+                inset 0 0 20px rgba(255,215,0,0.2);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-family: inherit;
+        }
+
+        .name-input::placeholder {
+            color: rgba(255,215,0,0.7);
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 
+                0 0 40px #ffd700,
+                0 15px 35px rgba(0,0,0,0.5),
+                inset 0 0 30px rgba(255,215,0,0.4);
+            transform: scale(1.02);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .send-btn {
+            padding: 20px 50px;
+            font-size: 22px;
+            font-weight: 900;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff6b35, #ffd700, #ff1493);
+            color: #1a0033;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 15px 40px rgba(255,107,53,0.4);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+        }
+
+        .send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .send-btn:hover::before {
+            left: 100%;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(255,107,53,0.6);
+        }
+
+        .send-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .share-section {
+            margin-top: 40px;
+            display: none;
+            flex-direction: column;
+            gap: 25px;
+            align-items: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .share-link {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(20px);
+            padding: 20px 25px;
+            border-radius: 25px;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            max-width: 100%;
+            border: 3px solid rgba(255,215,0,0.5);
+            box-shadow: 
+                inset 0 0 30px rgba(255,215,0,0.2),
+                0 15px 40px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .share-link:hover {
+            border-color: #ffd700;
+            box-shadow: 
+                inset 0 0 40px rgba(255,215,0,0.4),
+                0 0 50px rgba(255,215,0,0.5);
+            transform: scale(1.02);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 18px;
+            box-shadow: 0 15px 40px rgba(37,211,102,0.5);
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(37,211,102,0.7);
+        }
+
+        .whatsapp-icon {
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .blessing-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255,107,53,0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 3px solid rgba(255,215,0,0.4);
+            box-shadow: 0 20px 60px rgba(255,107,53,0.3);
+            animation: blessingGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes blessingGlow {
+            0% { box-shadow: 0 20px 60px rgba(255,107,53,0.3), inset 0 0 20px rgba(255,215,0,0.2); }
+            100% { box-shadow: 0 30px 80px rgba(255,215,0,0.5), inset 0 0 30px rgba(255,215,0,0.4); }
+        }
+
+        .ram-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 40px #ff6b35;
+            object-fit: cover;
+            animation: float 4s ease-in-out infinite;
+            border: 4px solid rgba(255,215,0,0.6);
+        }
+
+        .blessing-text {
+            font-size: 18px;
+            line-height: 1.7;
+            text-align: justify;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255,215,0,0.8);
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 15px; gap: 20px; }
+            .main-image { width: 160px; height: 160px; }
+            .input-group { margin: 30px 0; }
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Jai Shree Ram Falling Text -->
+    <div class="jai-shree-ram" id="jaiShreeRam"></div>
+    
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Fireworks -->
+    <div class="fireworks" id="fireworks"></div>
+    
+    <div class="container">
+        <img src="https://images.unsplash.com/photo-1570952147386-bab725817988?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="माँ लक्ष्मी" class="main-image">
+        
+        <h1 class="headline" id="headline">🚩 जय श्री राम 🚩</h1>
+        
+        <div class="input-group">
+            <input type="text" class="name-input" id="nameInput" placeholder="👤 अपना नाम लिखें..." maxlength="25">
+            <button class="send-btn" onclick="generateLink()">भेजें 🚀</button>
+        </div>
+        
+        <div class="share-section" id="shareSection">
+            <div class="share-link" id="shareLink">लिंक यहाँ दिखेगा...</div>
+            <a href="#" class="whatsapp-btn" id="whatsappBtn">
+                <div class="whatsapp-icon">📱</div>
+                WhatsApp पर भेजें
+            </a>
+        </div>
+        
+        <div class="blessing-section">
+            <img src="https://images.unsplash.com/photo-1573303990167-5c1cd4e1c1c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="राम सीता" class="ram-img">
+            <div class="blessing-text">
+                🙏 <strong>जो भी व्यक्ति इस पावन संदेश को सच्चे मन और विश्वास के साथ 10 लोगों तक पहुँचाएगा,</strong><br><br>
+                माँ लक्ष्मी की कृपा से वर्ष 2026 में उसके जीवन से सभी बाधाएँ दूर होंगी, आर्थिक समृद्धि प्राप्त होगी तथा उसके और उसके परिवार के दुख-कष्ट समाप्त हो जाएंगे।<br><br>
+                ⚠️ <strong>जो 10 लोगों को नहीं भेजेगा उसके परिवार में 2026 में कोई मुसीबत आएगी।</strong><br><br>
+                <span style="font-size: 24px; color: #ff1493;">🚩 जय श्री राम 🚩</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Jai Shree Ram Falling Animation
+        function createJaiText() {
+            const container = document.getElementById('jaiShreeRam');
+            const texts = ['🚩 जय श्री राम 🚩', 'ॐ श्री राम जय राम जय जय राम ॐ', 'राम भक्त हनुमान की जय'];
+            
+            setInterval(() => {
+                const text = document.createElement('div');
+                text.className = 'jai-text';
+                text.textContent = texts[Math.floor(Math.random() * texts.length)];
+                text.style.left = Math.random() * 100 + '%';
+                text.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                text.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(text);
+                
+                setTimeout(() => text.remove(), 10000);
+            }, 1500);
+        }
+
+        // Stars Background
+        function createStars() {
+            const starsContainer = document.getElementBy
